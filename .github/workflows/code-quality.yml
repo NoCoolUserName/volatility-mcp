@@ -15,6 +15,6 @@ concurrency:
 
 jobs:
   quality:
-    uses: NoCoolUserName/code-quality/.github/workflows/quality.yml@ae78a9db0fccd54519604c655aafc37384e08771 # reviewed Actions update (code-quality#11)
+    uses: NoCoolUserName/code-quality/.github/workflows/quality.yml@492d3e14af52b478c8376c1ce90f0463447cff59 # reviewed Actions update (code-quality#11)
     with:
       typecheck-command: python -m mypy --follow-imports=silent --check-untyped-defs src/volatility_mcp/timestamps.py src/volatility_mcp/json_rows.py src/volatility_mcp/config.py

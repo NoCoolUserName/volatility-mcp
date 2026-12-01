@@ -18,7 +18,7 @@ jobs:
       actions: read
       checks: read
       statuses: read
-    uses: NoCoolUserName/code-quality/.github/workflows/dependency-merge.yml@ae78a9db0fccd54519604c655aafc37384e08771
+    uses: NoCoolUserName/code-quality/.github/workflows/dependency-merge.yml@492d3e14af52b478c8376c1ce90f0463447cff59
     with:
       framework-ref: ae78a9db0fccd54519604c655aafc37384e08771
       merge: false
