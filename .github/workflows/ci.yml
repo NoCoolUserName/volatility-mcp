@@ -14,7 +14,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  readme-scope:
+    uses: NoCoolUserName/code-quality/.github/workflows/readme-scope.yml@724232fb9c945728e5d0c2ce971805be693abd1b
+
   community-addons:
+    if: ${{ always() && !cancelled() && (needs.readme-scope.result != 'success' || needs.readme-scope.outputs.full != 'false') }}
+    needs: readme-scope
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -44,6 +49,8 @@ jobs:
       - run: 'python tests/cryptomem_extended_mcp_smoke.py "$RUNNER_TEMP/analyzer/bin/python"'
       - run: '"$RUNNER_TEMP/analyzer/bin/python" tests/symbol_packs_smoke.py -v'
   test:
+    if: ${{ always() && !cancelled() && (needs.readme-scope.result != 'success' || needs.readme-scope.outputs.full != 'false') }}
+    needs: readme-scope
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:

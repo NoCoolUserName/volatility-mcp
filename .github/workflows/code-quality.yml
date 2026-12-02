@@ -14,7 +14,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  readme-scope:
+    uses: NoCoolUserName/code-quality/.github/workflows/readme-scope.yml@724232fb9c945728e5d0c2ce971805be693abd1b
+
   quality:
-    uses: NoCoolUserName/code-quality/.github/workflows/quality.yml@ae78a9db0fccd54519604c655aafc37384e08771 # reviewed Actions update (code-quality#11)
+    if: ${{ always() && !cancelled() }}
+    needs: readme-scope
+    uses: NoCoolUserName/code-quality/.github/workflows/quality.yml@724232fb9c945728e5d0c2ce971805be693abd1b # verified README-only scope
     with:
+      readme-only: ${{ needs.readme-scope.result == 'success' && needs.readme-scope.outputs.full == 'false' }}
       typecheck-command: python -m mypy --follow-imports=silent --check-untyped-defs src/volatility_mcp/timestamps.py src/volatility_mcp/json_rows.py src/volatility_mcp/config.py
