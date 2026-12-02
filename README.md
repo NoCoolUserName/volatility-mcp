@@ -14,6 +14,10 @@ Codex. No report is generated as a side effect of a tool call.
 An experimental [local Workbench](docs/LOCAL_UI.md) optionally adds a browser
 interface for case selection, readiness, reports, evidence and follow-up questions.
 
+See [how Workbench, the MCP server, Volatility 3 and plugins fit together](https://github.com/NoCoolUserName/volatility-workbench#how-the-pieces-fit-together)
+for a diagram and an explanation of bundled, managed and external analyzers,
+Python environments and version pins.
+
 This is an independent project, not endorsed by the Volatility Foundation,
 OpenAI, or Dragos. Original project material retains its MIT grant and is also offered under VSL; see
 [third-party notices](THIRD_PARTY_NOTICES.md).
