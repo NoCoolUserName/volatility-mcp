@@ -15,7 +15,7 @@ jobs:
       contents: read
       security-events: write
       actions: read
-    uses: NoCoolUserName/code-quality/.github/workflows/codeql.yml@ae78a9db0fccd54519604c655aafc37384e08771
+    uses: NoCoolUserName/code-quality/.github/workflows/codeql.yml@42a0d235bc23c435fb2f9e9e583f378311706304
     with:
       framework-ref: ae78a9db0fccd54519604c655aafc37384e08771
       languages: python
