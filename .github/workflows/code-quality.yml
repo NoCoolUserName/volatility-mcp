@@ -15,12 +15,12 @@ concurrency:
 
 jobs:
   readme-scope:
-    uses: NoCoolUserName/code-quality/.github/workflows/readme-scope.yml@724232fb9c945728e5d0c2ce971805be693abd1b
+    uses: NoCoolUserName/code-quality/.github/workflows/readme-scope.yml@d000b7f17b9895aac4be2d2ff9c49bc11caac24f
 
   quality:
     if: ${{ always() && !cancelled() }}
     needs: readme-scope
-    uses: NoCoolUserName/code-quality/.github/workflows/quality.yml@724232fb9c945728e5d0c2ce971805be693abd1b # verified README-only scope
+    uses: NoCoolUserName/code-quality/.github/workflows/quality.yml@d000b7f17b9895aac4be2d2ff9c49bc11caac24f # verified README-only scope
     with:
       readme-only: ${{ needs.readme-scope.result == 'success' && needs.readme-scope.outputs.full == 'false' }}
       typecheck-command: python -m mypy --follow-imports=silent --check-untyped-defs src/volatility_mcp/timestamps.py src/volatility_mcp/json_rows.py src/volatility_mcp/config.py
